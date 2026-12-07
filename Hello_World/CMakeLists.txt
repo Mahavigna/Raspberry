@@ -35,7 +35,8 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(Hello_World Hello_World.cpp )
+file(GLOB PICO_SOURCES CONFIGURE_DEPENDS "*.c" "*.cpp")
+add_executable(Hello_World ${PICO_SOURCES})
 
 pico_set_program_name(Hello_World "Hello_World")
 pico_set_program_version(Hello_World "0.1")
